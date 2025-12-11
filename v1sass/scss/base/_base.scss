@@ -1,0 +1,41 @@
+@use '../abstracts/variables' as v; // Importamos variables con namespace 'v'
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: v.$font-stack;
+  line-height: 1.6;
+  background-color: v.$color-bg-light;
+  color: v.$color-text-light;
+  transition: background-color v.$transition-speed, color v.$transition-speed;
+
+  // Estilos cuando el body tiene la clase .dark-mode
+  &.dark-mode {
+    background-color: v.$color-bg-dark;
+    color: v.$color-text-dark;
+
+    // Ajuste global para enlaces en dark mode si fuera necesario
+    a {
+      color: inherit;
+    }
+  }
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block; // Previene espacios extra debajo de imágenes
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+ul {
+  list-style: none;
+}

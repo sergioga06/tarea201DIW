@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>One Piece - Fan Site (Sass Version)</title>
+  
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <button class="btn btn--theme-toggle" id="themeToggle" aria-label="Cambiar tema">🌓</button>
+  <button class="btn btn--scroll-top" id="scrollTop" aria-label="Ir arriba">↑</button>
+
+  <nav class="nav">
+    <div class="nav__brand">One Piece</div>
+    <button class="nav__toggle" id="menuToggle" aria-label="Menú">☰</button>
+    <ul class="nav__list" id="navList">
+      <li><a href="#">Inicio</a></li>
+      <li><a href="#">Personajes</a></li>
+      <li><a href="#">Episodios</a></li>
+    </ul>
+  </nav>
+
+  <div class="breadcrumbs">
+    <a href="#">Inicio</a> > <span>Inicio</span>
+  </div>
+
+  <section class="hero">
+    <div class="hero__content">
+      <h1>¡Bienvenido al Nuevo Mundo!</h1>
+      <p>La gran aventura de Luffy y su tripulación del Sombrero de Paja.</p>
+    </div>
+  </section>
+
+  <section class="gallery">
+    <div class="card">
+      <img src="https://placehold.co/300x200/d62326/white?text=Luffy" alt="Luffy" class="card__img">
+      <div class="card__title">Monkey D. Luffy</div>
+    </div>
+    <div class="card">
+      <img src="https://placehold.co/300x200/333333/white?text=Zoro" alt="Zoro" class="card__img">
+      <div class="card__title">Roronoa Zoro</div>
+    </div>
+    <div class="card">
+      <img src="https://placehold.co/300x200/f9c543/333333?text=Nami" alt="Nami" class="card__img">
+      <div class="card__title">Nami</div>
+    </div>
+  </section>
+
+  <section class="carousel">
+    <div class="carousel__item">
+      <img src="https://placehold.co/300x180/4a90e2/white?text=East+Blue" class="carousel__img" alt="East Blue">
+    </div>
+    <div class="carousel__item">
+      <img src="https://placehold.co/300x180/50c878/white?text=Alabasta" class="carousel__img" alt="Alabasta">
+    </div>
+    <div class="carousel__item">
+      <img src="https://placehold.co/300x180/9b59b6/white?text=Skypiea" class="carousel__img" alt="Skypiea">
+    </div>
+    <div class="carousel__item">
+      <img src="https://placehold.co/300x180/e67e22/white?text=Water7" class="carousel__img" alt="Water 7">
+    </div>
+  </section>
+
+  <section class="map-section" style="padding: 2rem 1rem; text-align: center;">
+    <h2>Mapa del Mundo de One Piece</h2>
+    <img src="https://placehold.co/800x400/eeeeee/333333?text=Mapa+de+One+Piece" alt="Mapa de One Piece" class="map-img" style="max-width: 100%; border-radius: 8px; margin-top: 1rem;">
+  </section>
+
+  <footer class="footer">
+    <div class="social">
+      <a href="#" aria-label="Twitter">🐦</a>
+      <a href="#" aria-label="Instagram">📸</a>
+      <a href="#" aria-label="YouTube">▶️</a>
+    </div>
+    <p>&copy; 2025 One Piece Fan Site</p>
+  </footer>
+
+  <script>
+    // La lógica de JS se mantiene idéntica, ya que solo manipulamos clases
+    
+    // 1. Modo oscuro
+    const themeToggle = document.getElementById('themeToggle');
+    const body = document.body;
+    
+    // Verificar preferencia guardada al cargar
+    if (localStorage.getItem('dark-mode') === 'true') {
+      body.classList.add('dark-mode');
+    }
+
+    themeToggle.addEventListener('click', () => {
+      body.classList.toggle('dark-mode');
+      const isDark = body.classList.contains('dark-mode');
+      localStorage.setItem('dark-mode', isDark);
+    });
+
+    // 2. Botón ir arriba
+    const scrollTopBtn = document.getElementById('scrollTop');
+    window.addEventListener('scroll', () => {
+      // Nota: En CSS la clase .btn--scroll-top tiene display:none por defecto
+      // Aquí forzamos display flex cuando hay scroll
+      if (window.scrollY > 300) {
+        scrollTopBtn.style.display = 'flex';
+      } else {
+        scrollTopBtn.style.display = 'none';
+      }
+    });
+    
+    scrollTopBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // 3. Menú hamburguesa
+    const menuToggle = document.getElementById('menuToggle');
+    const navList = document.getElementById('navList');
+    
+    menuToggle.addEventListener('click', () => {
+      // Alternar visibilidad
+      // Nota: La lógica exacta puede depender de cómo quieras manejarlo con CSS puro vs JS.
+      // Aquí mantenemos la lógica inline simple del original para no complicar el JS.
+      if (navList.style.display === 'flex') {
+        navList.style.display = ''; // Limpia el estilo inline para que el CSS (media queries) tome el control
+      } else {
+        navList.style.display = 'flex';
+        // Estilos forzados para móvil si no están cubiertos al 100% por la clase open en CSS
+        navList.style.flexDirection = 'column';
+        navList.style.position = 'absolute';
+        navList.style.top = '60px';
+        navList.style.left = '0';
+        navList.style.width = '100%';
+        // Usamos el color hexadecimal directo o podrías leer la variable CSS
+        navList.style.backgroundColor = '#d62326'; 
+        navList.style.padding = '1rem';
+        navList.style.zIndex = '99';
+      }
+    });
+  </script>
+</body>
+</html>

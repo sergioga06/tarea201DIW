@@ -1,0 +1,51 @@
+@use '../abstracts/variables' as v;
+@use '../abstracts/mixins' as m;
+
+.gallery {
+  display: grid;
+  gap: 1.5rem;
+  padding: 2rem 1rem;
+  // Grid inteligente
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+
+  // Opcional: Ajustes manuales si prefieres control total
+  @include m.tablet { grid-template-columns: repeat(2, 1fr); }
+  @include m.desktop { grid-template-columns: repeat(3, 1fr); }
+}
+
+.card {
+  background: white;
+  border-radius: v.$radius;
+  overflow: hidden;
+  box-shadow: v.$shadow;
+  transition: transform 0.2s;
+
+  // Nesting para dark mode específico del componente
+  // Nota: body.dark-mode .card
+  :global(body.dark-mode) & { 
+    background: #1e1e1e;
+    box-shadow: none;
+    border: 1px solid #333;
+  }
+  // Alternativa simple si no usas módulos CSS:
+  /* body.dark-mode & {
+      background: #1e1e1e;
+  }
+  */
+
+  &:hover {
+    transform: translateY(-5px);
+  }
+
+  &__img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+  }
+
+  &__title {
+    padding: 1rem;
+    font-size: 1.2rem;
+    font-weight: bold;
+  }
+}

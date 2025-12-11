@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>One Piece - Fan Site (Tailwind Version)</title>
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <script>
+    tailwind.config = {
+      darkMode: 'class', // Activa el modo oscuro mediante la clase 'dark' en <html>
+      theme: {
+        extend: {
+          colors: {
+            // Nuestros colores personalizados de One Piece
+            primary: '#d62326',
+            secondary: '#f9c543',
+            darkbg: '#121212',
+            darkcard: '#1e1e1e',
+          },
+          fontFamily: {
+            sans: ['Segoe UI', 'Tahoma', 'Geneva', 'Verdana', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  
+  <style type="text/tailwindcss">
+    @layer utilities {
+      .scrollbar-hide::-webkit-scrollbar {
+          display: none;
+      }
+      .scrollbar-hide {
+          -ms-overflow-style: none;
+          scrollbar-width: none;
+      }
+    }
+  </style>
+</head>
+<body class="font-sans text-gray-800 bg-white transition-colors duration-300 dark:bg-darkbg dark:text-gray-100 flex flex-col min-h-screen">
+
+  <button id="themeToggle" class="fixed bottom-5 right-5 z-50 w-12 h-12 rounded-full bg-primary text-white text-xl flex items-center justify-center shadow-lg hover:bg-red-700 hover:scale-110 transition-transform duration-200" aria-label="Cambiar tema">🌓</button>
+  
+  <button id="scrollTop" class="hidden fixed bottom-24 right-5 z-50 w-12 h-12 rounded-full bg-primary text-white text-xl items-center justify-center shadow-lg hover:bg-red-700 hover:scale-110 transition-transform duration-200" aria-label="Ir arriba">↑</button>
+
+  <nav class="flex justify-between items-center p-4 bg-primary text-white relative shadow-md">
+    <div class="text-2xl font-bold tracking-wide">One Piece</div>
+    
+    <button id="menuToggle" class="block md:hidden text-2xl focus:outline-none" aria-label="Menú">☰</button>
+    
+    <ul id="navList" class="hidden md:flex gap-6 font-medium">
+      <li><a href="#" class="hover:text-secondary transition-colors">Inicio</a></li>
+      <li><a href="#" class="hover:text-secondary transition-colors">Personajes</a></li>
+      <li><a href="#" class="hover:text-secondary transition-colors">Episodios</a></li>
+    </ul>
+  </nav>
+
+  <div class="px-4 py-2 bg-gray-100 text-sm dark:bg-gray-800 dark:text-gray-400">
+    <a href="#" class="text-primary font-semibold hover:underline">Inicio</a> > <span>Inicio</span>
+  </div>
+
+  <section class="relative h-[40vh] md:h-[50vh] flex items-center justify-center text-center text-white overflow-hidden bg-gray-900">
+    <div class="absolute inset-0 bg-gradient-to-b from-black/60 to-black/40 z-10"></div>
+    <div class="relative z-20 max-w-2xl p-4">
+      <h1 class="text-3xl md:text-5xl font-bold mb-4 drop-shadow-md">¡Bienvenido al Nuevo Mundo!</h1>
+      <p class="text-lg md:text-xl drop-shadow-sm">La gran aventura de Luffy y su tripulación del Sombrero de Paja.</p>
+    </div>
+  </section>
+
+  <section class="max-w-6xl mx-auto px-4 py-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    
+    <div class="bg-white rounded-lg overflow-hidden shadow-lg transition-transform hover:-translate-y-2 dark:bg-darkcard">
+      <img src="https://placehold.co/300x200/d62326/white?text=Luffy" alt="Luffy" class="w-full h-48 object-cover">
+      <div class="p-4">
+        <h3 class="text-xl font-bold mb-2">Monkey D. Luffy</h3>
+      </div>
+    </div>
+    
+    <div class="bg-white rounded-lg overflow-hidden shadow-lg transition-transform hover:-translate-y-2 dark:bg-darkcard">
+      <img src="https://placehold.co/300x200/333333/white?text=Zoro" alt="Zoro" class="w-full h-48 object-cover">
+      <div class="p-4">
+        <h3 class="text-xl font-bold mb-2">Roronoa Zoro</h3>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-lg overflow-hidden shadow-lg transition-transform hover:-translate-y-2 dark:bg-darkcard">
+      <img src="https://placehold.co/300x200/f9c543/333333?text=Nami" alt="Nami" class="w-full h-48 object-cover">
+      <div class="p-4">
+        <h3 class="text-xl font-bold mb-2">Nami</h3>
+      </div>
+    </div>
+
+  </section>
+
+  <section class="px-4 py-8 bg-gray-50 dark:bg-[#1a1a1a]">
+    <div class="flex overflow-x-auto space-x-4 pb-4 scrollbar-hide cursor-grab active:cursor-grabbing">
+      
+      <div class="flex-none w-[300px] rounded-lg overflow-hidden shadow-md">
+        <img src="https://placehold.co/300x180/4a90e2/white?text=East+Blue" class="w-full h-44 object-cover hover:opacity-90 transition-opacity">
+      </div>
+      
+      <div class="flex-none w-[300px] rounded-lg overflow-hidden shadow-md">
+        <img src="https://placehold.co/300x180/50c878/white?text=Alabasta" class="w-full h-44 object-cover hover:opacity-90 transition-opacity">
+      </div>
+      
+      <div class="flex-none w-[300px] rounded-lg overflow-hidden shadow-md">
+        <img src="https://placehold.co/300x180/9b59b6/white?text=Skypiea" class="w-full h-44 object-cover hover:opacity-90 transition-opacity">
+      </div>
+
+      <div class="flex-none w-[300px] rounded-lg overflow-hidden shadow-md">
+        <img src="https://placehold.co/300x180/e67e22/white?text=Water7" class="w-full h-44 object-cover hover:opacity-90 transition-opacity">
+      </div>
+
+    </div>
+  </section>
+
+  <section class="py-12 px-4 text-center">
+    <h2 class="text-3xl font-bold mb-6 dark:text-white">Mapa del Mundo de One Piece</h2>
+    <div class="max-w-4xl mx-auto rounded-xl overflow-hidden shadow-2xl border-4 border-gray-200 dark:border-gray-700">
+      <img src="https://placehold.co/800x400/eeeeee/333333?text=Mapa+de+One+Piece" alt="Mapa" class="w-full h-auto">
+    </div>
+  </section>
+
+  <footer class="mt-auto bg-primary text-white py-8 text-center">
+    <div class="flex justify-center gap-6 mb-4 text-2xl">
+      <a href="#" aria-label="Twitter" class="hover:text-secondary hover:scale-125 transition-transform">🐦</a>
+      <a href="#" aria-label="Instagram" class="hover:text-secondary hover:scale-125 transition-transform">📸</a>
+      <a href="#" aria-label="YouTube" class="hover:text-secondary hover:scale-125 transition-transform">▶️</a>
+    </div>
+    <p class="opacity-90">&copy; 2025 One Piece Fan Site</p>
+  </footer>
+
+  <script>
+    // --- Lógica JavaScript ---
+    
+    // 1. Modo Oscuro (Tailwind usa la clase 'dark' en el elemento HTML)
+    const themeToggle = document.getElementById('themeToggle');
+    const htmlEl = document.documentElement;
+
+    // Verificar preferencia guardada
+    if (localStorage.getItem('dark-mode') === 'true') {
+      htmlEl.classList.add('dark');
+    }
+
+    themeToggle.addEventListener('click', () => {
+      htmlEl.classList.toggle('dark');
+      localStorage.setItem('dark-mode', htmlEl.classList.contains('dark'));
+    });
+
+    // 2. Botón Scroll Top
+    const scrollTopBtn = document.getElementById('scrollTop');
+    
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 300) {
+        // En Tailwind usamos clases para mostrar/ocultar
+        scrollTopBtn.classList.remove('hidden');
+        scrollTopBtn.classList.add('flex');
+      } else {
+        scrollTopBtn.classList.add('hidden');
+        scrollTopBtn.classList.remove('flex');
+      }
+    });
+
+    scrollTopBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // 3. Menú Móvil
+    const menuToggle = document.getElementById('menuToggle');
+    const navList = document.getElementById('navList');
+
+    menuToggle.addEventListener('click', () => {
+      // Toggle de la clase 'hidden'
+      navList.classList.toggle('hidden');
+
+      // Si el menú está visible (no tiene 'hidden'), aplicamos estilos de overlay
+      if (!navList.classList.contains('hidden')) {
+        navList.classList.add('flex', 'flex-col', 'absolute', 'top-16', 'left-0', 'w-full', 'bg-primary', 'p-6', 'z-40', 'shadow-xl', 'border-t', 'border-red-700');
+        // Quitamos la clase de desktop para evitar conflictos
+        navList.classList.remove('md:flex');
+      } else {
+        // Limpiamos las clases al cerrar
+        navList.classList.remove('flex', 'flex-col', 'absolute', 'top-16', 'left-0', 'w-full', 'bg-primary', 'p-6', 'z-40', 'shadow-xl', 'border-t', 'border-red-700');
+        navList.classList.add('md:flex');
+      }
+    });
+  </script>
+</body>
+</html>

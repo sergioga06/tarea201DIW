@@ -1,0 +1,23 @@
+// 1. Configuración y herramientas
+@use 'abstracts/variables';
+@use 'abstracts/mixins';
+
+// 2. Base
+@use 'base/base';
+
+// 3. Componentes
+@use 'components/nav';
+@use 'components/hero';
+@use 'components/cards';
+@use 'components/carousel'; // (Asume que creas este similar a cards)
+@use 'components/buttons';
+
+// 4. Utilidades o Layouts extra
+// (Footer, breadcrumbs, etc. se pueden agregar aquí)
+.footer {
+  background: variables.$color-primary;
+  color: white;
+  padding: 1.5rem;
+  text-align: center;
+  margin-top: 2rem;
+}

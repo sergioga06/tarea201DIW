@@ -1,0 +1,47 @@
+@use '../abstracts/variables' as v;
+@use '../abstracts/mixins' as m;
+
+.nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+  background-color: v.$color-primary;
+  color: white;
+  position: relative; // Necesario para el menú móvil absoluto
+
+  &__brand {
+    font-size: 1.5rem;
+    font-weight: bold;
+  }
+
+  &__list {
+    display: flex;
+    gap: 1.5rem;
+
+    @include m.mobile {
+      display: none; // Controlado por JS
+      flex-direction: column;
+      position: absolute;
+      top: 60px;
+      left: 0;
+      width: 100%;
+      background-color: v.$color-primary;
+      padding: 1rem;
+      z-index: 90;
+    }
+  }
+
+  &__toggle {
+    display: none;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1.5rem;
+    cursor: pointer;
+
+    @include m.mobile {
+      display: block;
+    }
+  }
+}
